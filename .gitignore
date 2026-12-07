@@ -1,0 +1,30 @@
+# Python / FastAPI
+**/venv/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+
+# Environment dan file rahasia
+**/.env
+**/.env.*
+!**/.env.example
+**/*.jks
+**/*.keystore
+**/key.properties
+**/google-services.json
+
+# Flutter / Dart
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+
+# Android
+**/.gradle/
+**/local.properties
+
+# IDE
+**/.idea/
+
+# Temporary
+**/*.log

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../pendaftaran/data_calon_murid_screen.dart';
+import '../status/status_pendaftaran_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -476,7 +477,9 @@ class DashboardScreen extends StatelessWidget {
           children: [
             _navItem(Icons.home_outlined, 'Beranda', true),
             _navItem(Icons.edit_document, 'Pendaftaran', false),
-            _navItem(Icons.checklist, 'Status', false),
+            _navItem(Icons.checklist, 'Status', false, onTap: () {
+              Get.to(() => const StatusPendaftaranScreen());
+            },),
             _navItem(Icons.person_outline, 'Profil', false),
           ],
         ),
@@ -484,11 +487,13 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _navItem(IconData icon, String label, bool aktif) {
+  Widget _navItem(IconData icon, String label, bool aktif, {VoidCallback? onTap,}) {
     return Expanded(
       child: InkWell(
         onTap: () {
-          if (!aktif) {
+          if (onTap != null) {
+            onTap();
+          } else if (!aktif) {
             _belumTersedia(label);
           }
         },

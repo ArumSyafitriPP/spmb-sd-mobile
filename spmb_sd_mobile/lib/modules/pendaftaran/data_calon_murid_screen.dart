@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import '../dokumen/upload_dokumen_screen.dart';
+import '../../app/controllers/pendaftaran_controller.dart';
 
 class DataCalonMuridScreen extends StatefulWidget {
   const DataCalonMuridScreen({super.key});
@@ -72,7 +74,6 @@ class _DataCalonMuridScreenState extends State<DataCalonMuridScreen> {
     }
 
     // Patokan usia berdasarkan 1 Juli tahun ajaran contoh
-    final tanggalAcuan = DateTime(2025, 7, 1);
     final batasUsia = DateTime(2019, 7, 1);
 
     if (_tanggalLahir == null || _tanggalLahir!.isAfter(batasUsia)) {
@@ -98,17 +99,11 @@ class _DataCalonMuridScreenState extends State<DataCalonMuridScreen> {
       'alamat': _alamatController.text.trim(),
     };
 
-    debugPrint('Form calon murid valid: ${dataMurid.keys.toList()}');
+    // Simpan biodata sementara menggunakan GetX Controller
+    Get.find<PendaftaranController>().simpanBiodata(dataMurid);
 
-    Get.snackbar(
-      'Formulir Valid',
-      'Data calon murid sudah lengkap. '
-          'Penyimpanan dan tahap Dokumen akan dihubungkan berikutnya.',
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: hijauMuda,
-      margin: const EdgeInsets.all(16),
-      duration: const Duration(seconds: 3),
-    );
+    // Berpindah ke halaman Upload Dokumen
+    Get.to(() => const UploadDokumenScreen());
   }
 
   @override

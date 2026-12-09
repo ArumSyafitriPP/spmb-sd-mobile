@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
+import 'app/controllers/pendaftaran_controller.dart';
 
-import 'modules/home/home_screen.dart';
 import 'modules/dashboard/dashboard_screen.dart';
 
 void main() {
+  // Controller digunakan bersama selama aplikasi berjalan
+  Get.put(PendaftaranController(), permanent: true);
+
   runApp(const SPMBSDApp());
 }
 

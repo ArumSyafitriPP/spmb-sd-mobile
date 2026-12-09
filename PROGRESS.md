@@ -1,58 +1,77 @@
-\# Progres SPMB SD Mobile
+## Progres Pengembangan
 
+**Terakhir Diperbarui:** 10 Desember 2026  
+**Tahap Pengembangan:** Frontend (Flutter + GetX)
 
+### Fitur yang Sudah Selesai
 
-Tanggal: 7 Desember 2026
+- [x] Konfigurasi proyek Flutter dan GetX
+- [x] Halaman Beranda Publik
+- [x] Tampilan Login dan Registrasi Akun
+- [x] Halaman Lupa Kata Sandi
+- [x] Dashboard Orang Tua/Wali
+- [x] Formulir Biodata Calon Murid dan Validasi Input
+- [x] Kalender Tanggal Lahir dengan Bahasa Indonesia
+- [x] Pemilihan Dokumen PDF, JPG, dan PNG (maksimal 5 MB)
+- [x] Halaman Pemilihan Jalur Pendaftaran
+- [x] Halaman Pemilihan Sekolah Tujuan dan Pencarian Sekolah
+- [x] Halaman Konfirmasi Data Pendaftaran
+- [x] Halaman Status Pendaftaran (Mode Simulasi)
+- [x] Pengelolaan Data Pendaftaran Sementara Menggunakan GetX
+- [x] Navigasi Antarhalaman Pendaftaran
 
+### Fitur yang Belum Selesai
 
+- [ ] Pengaturan Status Belum Mendaftar dan Mode Simulasi
+- [ ] Pemulihan Data Biodata Saat Melakukan Perubahan
+- [ ] Validasi Dokumen Berdasarkan Jalur Pendaftaran
+- [ ] Penyempurnaan Navigasi Dashboard
+- [ ] Pengembangan Halaman Profil dan Fitur Frontend Lainnya
+- [ ] Integrasi Autentikasi dan API Menggunakan FastAPI
+- [ ] Integrasi Database dan Website Administrasi Laravel
+- [ ] Integrasi Login dengan Akun Google
+- [ ] Pengujian Aplikasi Secara Menyeluruh
+- [ ] Pembuatan APK Android
 
-\## Selesai
+### Batasan Pengembangan Saat Ini
 
-\- Setup Flutter dan GetX di Android Studio
+- Aplikasi masih dalam tahap pengembangan frontend.
+- Data pendaftaran disimpan sementara menggunakan GetX Controller.
+- Dokumen baru dapat dipilih dari perangkat dan belum dikirim ke server.
+- Proses pengiriman pendaftaran masih menggunakan simulasi.
+- Nomor registrasi, tanggal pengajuan, dan status verifikasi masih berupa data contoh.
+- Aplikasi Flutter belum terintegrasi dengan backend FastAPI.
 
-\- Setup virtual environment Python dan instalasi FastAPI
+### Rencana Pengembangan Berikutnya
 
-\- Home Public
+**Tahap Selanjutnya: Penyempurnaan Halaman Status Pendaftaran**
 
-\- Login dan Register (UI, validasi, tombol Google sementara)
+1. Membuat tampilan ketika pengguna belum memiliki pendaftaran.
+2. Menambahkan kondisi simulasi untuk pengujian status pendaftaran.
+3. Menyempurnakan penyimpanan sementara dan pemulihan data formulir.
+4. Menyelesaikan halaman frontend lainnya sesuai desain Figma.
+5. Mempersiapkan integrasi Flutter dengan FastAPI.
 
-\- Lupa Password (UI)
+### Teknologi yang Digunakan
 
-\- Dashboard Orang Tua/Wali (UI dummy)
+- **Flutter & Dart:** Pengembangan aplikasi Android.
+- **GetX:** Navigasi dan pengelolaan state aplikasi.
+- **FastAPI:** Pengembangan backend dan layanan API.
+- **Laravel:** Sistem administrasi berbasis website.
 
-\- Data Calon Murid (UI dan validasi)
+### Catatan Pengembangan
 
-\- Kalender tanggal lahir sudah diperbaiki
+Pengembangan antarmuka aplikasi mengacu pada desain UI/UX
+SPMB SD Mobile yang dibuat menggunakan Figma.
 
+Seluruh halaman yang telah selesai akan dipertahankan dan
+disempurnakan secara bertahap tanpa mengubah struktur utama aplikasi.
 
+Integrasi backend akan dilakukan setelah pengembangan frontend
+dan pengujian navigasi selesai.
 
-\## Sedang Dikerjakan
+### Titik terakhir pengerjaan
 
-\- Upload Dokumen Persyaratan
+Halaman Status Pendaftaran
 
-\- Package file\_picker 13.5.0 sudah terpasang
-
-\- Perlu menyelesaikan konfigurasi Developer Mode dan menguji pemilihan file
-
-
-
-\## Selanjutnya
-
-1\. Selesaikan dan uji Upload Dokumen
-
-2\. Buat Pemilihan Jalur Pendaftaran
-
-3\. Buat Pemilihan Sekolah
-
-4\. Lanjutkan halaman lain sesuai Figma
-
-5\. Integrasi FastAPI, Laravel, dan MariaDB
-
-6\. Integrasi Google Sign-In
-
-7\. Testing dan build APK
-
-
-
-Catatan: Backend belum terintegrasi. Data pada frontend masih data contoh.
-
+Tampilan sudah berhasil sesuai Figma, termasuk tombol Cek Status dan timeline. Pekerjaan berikutnya adalah membedakan kondisi Belum Mendaftar dengan Mode Simulasi / Sudah Mendaftar, agar tidak muncul nomor registrasi seolah-olah pengguna sudah mengirim pendaftaran.

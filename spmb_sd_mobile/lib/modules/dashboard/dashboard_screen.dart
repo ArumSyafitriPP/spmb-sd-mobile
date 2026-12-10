@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../pendaftaran/data_calon_murid_screen.dart';
 import '../status/status_pendaftaran_screen.dart';
+import '../profil/profil_screen.dart';
+import '../informasi/informasi_pendaftaran_screen.dart';
+import '../sekolah/daftar_sekolah_screen.dart';
+import '../seleksi/hasil_seleksi_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -72,21 +76,27 @@ class DashboardScreen extends StatelessWidget {
                     title: 'Informasi\nPendaftaran',
                     subtitle: 'Syarat & jadwal',
                     iconColor: krem,
-                    onTap: () => _belumTersedia('Informasi Pendaftaran'),
+                    onTap: () {
+                      Get.to(() => const InformasiPendaftaranScreen());
+                    },
                   ),
                   _menuCard(
                     icon: Icons.apartment_outlined,
                     title: 'Daftar Sekolah &\nKuota',
                     subtitle: 'Daya tampung SD',
                     iconColor: hijauIcon,
-                    onTap: () => _belumTersedia('Daftar Sekolah & Kuota'),
+                    onTap: () {
+                      Get.to(() => const DaftarSekolahScreen());
+                    },
                   ),
                   _menuCard(
                     icon: Icons.campaign_outlined,
                     title: 'Pengumuman\nHasil Seleksi',
                     subtitle: 'Hasil verifikasi',
                     iconColor: krem,
-                    onTap: () => _belumTersedia('Hasil Seleksi'),
+                    onTap: () {
+                      Get.to(() => const HasilSeleksiScreen());
+                    },
                   ),
                 ],
               ),
@@ -190,7 +200,9 @@ class DashboardScreen extends StatelessWidget {
         ),
         const SizedBox(width: 3),
         InkWell(
-          onTap: () => _belumTersedia('Profil'),
+          onTap: () {
+            Get.to(() => const ProfilScreen());
+          },
           child: const CircleAvatar(
             radius: 18,
             backgroundColor: hijauTua,
@@ -476,11 +488,15 @@ class DashboardScreen extends StatelessWidget {
         child: Row(
           children: [
             _navItem(Icons.home_outlined, 'Beranda', true),
-            _navItem(Icons.edit_document, 'Pendaftaran', false),
+            _navItem(Icons.edit_document, 'Pendaftaran', false, onTap: () {
+              Get.to(() => const DataCalonMuridScreen());
+            },),
             _navItem(Icons.checklist, 'Status', false, onTap: () {
               Get.to(() => const StatusPendaftaranScreen());
             },),
-            _navItem(Icons.person_outline, 'Profil', false),
+            _navItem(Icons.person_outline, 'Profil', false, onTap: () {
+              Get.to(() => const ProfilScreen());
+            },),
           ],
         ),
       ),

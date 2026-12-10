@@ -6,6 +6,8 @@ import '../../app/controllers/pendaftaran_controller.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../pendaftaran/data_calon_murid_screen.dart';
 import '../pendaftaran/konfirmasi_pendaftaran_screen.dart';
+import '../dokumen/upload_dokumen_screen.dart';
+import '../profil/profil_screen.dart';
 
 class StatusPendaftaranScreen extends StatefulWidget {
   const StatusPendaftaranScreen({super.key});
@@ -84,23 +86,26 @@ class _StatusPendaftaranScreenState
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  28, 10, 28, 25,
-                ),
+                padding: const EdgeInsets.fromLTRB(28, 10, 28, 25),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _judulHalaman(),
                     const SizedBox(height: 22),
-                    _kartuStatus(),
-                    const SizedBox(height: 25),
-                    _judulAlur(),
-                    const SizedBox(height: 14),
-                    _kartuAlur(),
-                    const SizedBox(height: 24),
-                    _kartuDetailSiswa(),
-                    const SizedBox(height: 20),
-                    _pemberitahuan(),
+                    if (_pendaftaran.sudahMengirimPendaftaran) ...[
+                      _kartuStatus(),
+                      const SizedBox(height: 25),
+                      _judulAlur(),
+                      const SizedBox(height: 14),
+                      _kartuAlur(),
+                      const SizedBox(height: 24),
+                      _kartuDetailSiswa(),
+                      const SizedBox(height: 20),
+                      _pemberitahuan(),
+                    ] else if (_pendaftaran.memilikiDraft)
+                      _tampilanDraftPendaftaran()
+                    else
+                      _tampilanBelumMendaftar(),
                   ],
                 ),
               ),
@@ -173,13 +178,19 @@ class _StatusPendaftaranScreenState
             color: teksUtama,
           ),
         ),
-        const CircleAvatar(
+        InkWell(
+          onTap: () {
+            Get.to(() => const ProfilScreen());
+          },
+        borderRadius: BorderRadius.circular(30),
+          child:const CircleAvatar(
           radius: 17,
           backgroundColor: hijauTua,
           child: Icon(
             Icons.person_outline,
             color: Colors.white,
             size: 19,
+          ),
           ),
         ),
         const SizedBox(width: 22),
@@ -241,6 +252,230 @@ class _StatusPendaftaranScreenState
           ],
         ),
       ],
+    );
+  }
+
+
+  Widget _tampilanDraftPendaftaran() {
+    final nama = _pendaftaran.biodata['nama']?.toString() ??
+        _pendaftaran.biodata['namaLengkap']?.toString() ??
+        'Calon Murid';
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Label status draft
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 14,
+              vertical: 9,
+            ),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFF4DC),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.edit_document,
+                  color: Color(0xFF946200),
+                  size: 17,
+                ),
+                SizedBox(width: 8),
+                Text(
+                  'DRAFT • Belum Dikirim',
+                  style: TextStyle(
+                    color: Color(0xFF946200),
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 22),
+
+          const Text(
+            'Pendaftaran Belum Dikirim',
+            style: TextStyle(
+              fontSize: 19,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF263D34),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          const Text(
+            'Anda sudah mulai mengisi formulir pendaftaran. '
+                'Silakan lanjutkan dan periksa kembali semua data '
+                'sebelum mengirim pendaftaran.',
+            style: TextStyle(
+              fontSize: 13,
+              height: 1.6,
+              color: Color(0xFF69766F),
+            ),
+          ),
+
+          const SizedBox(height: 22),
+
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: const Color(0xFFEAFBF3),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Nama Calon Murid',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFF69766F),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  nama,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF3F6959),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Row(
+                  children: [
+                    Icon(
+                      Icons.info_outline,
+                      size: 17,
+                      color: Color(0xFF3F6959),
+                    ),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Data masih tersimpan sementara.',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF3F6959),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 24),
+
+          SizedBox(
+            width: double.infinity,
+            height: 50,
+            child: ElevatedButton.icon(
+              onPressed: () {
+                Get.to(() => const UploadDokumenScreen());
+              },
+              icon: const Icon(Icons.arrow_forward),
+              label: const Text('Lanjutkan Pendaftaran'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF3F6959),
+                foregroundColor: Colors.white,
+                shape: const StadiumBorder(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+
+  Widget _tampilanBelumMendaftar() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: 24,
+        vertical: 35,
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: Column(
+        children: [
+          Container(
+            width: 75,
+            height: 75,
+            decoration: const BoxDecoration(
+              color: hijauLembut,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.assignment_outlined,
+              size: 38,
+              color: hijauTua,
+            ),
+          ),
+
+          const SizedBox(height: 20),
+
+          const Text(
+            'Belum Ada Pendaftaran',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 19,
+              fontWeight: FontWeight.w700,
+              color: teksUtama,
+            ),
+          ),
+
+          const SizedBox(height: 10),
+
+          const Text(
+            'Anda belum memiliki data pendaftaran '
+                'calon murid. Silakan mulai pendaftaran '
+                'untuk melengkapi biodata dan dokumen '
+                'persyaratan.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13,
+              height: 1.6,
+              color: teksKedua,
+            ),
+          ),
+
+          const SizedBox(height: 25),
+
+          SizedBox(
+            width: double.infinity,
+            height: 50,
+            child: ElevatedButton.icon(
+              onPressed: () {
+                Get.to(() => const DataCalonMuridScreen());
+              },
+              icon: const Icon(Icons.add_circle_outline),
+              label: const Text('Mulai Pendaftaran'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: hijauTua,
+                foregroundColor: Colors.white,
+                shape: const StadiumBorder(),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -824,11 +1059,7 @@ class _StatusPendaftaranScreenState
             'Profil',
             aktif: false,
             onTap: () {
-              _pesan(
-                'Profil',
-                'Navigasi Profil akan dihubungkan '
-                    'pada tahap berikutnya.',
-              );
+              Get.to(() => const ProfilScreen());
             },
           ),
         ],

@@ -7,6 +7,8 @@ class PendaftaranController extends GetxController {
   // ==========================================
 
   final Map<String, dynamic> biodata = {};
+  bool get memilikiDraft => biodata.isNotEmpty;
+  bool sudahMengirimPendaftaran = false;
 
   void simpanBiodata(Map<String, dynamic> data) {
     biodata

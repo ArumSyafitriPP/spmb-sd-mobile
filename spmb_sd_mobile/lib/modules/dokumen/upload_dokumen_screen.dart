@@ -211,9 +211,10 @@ class _UploadDokumenScreenState extends State<UploadDokumenScreen> {
                       keyName: 'pendukung',
                       title: 'Dokumen Pendukung Lain',
                       description:
-                      'Format: PDF, JPG, PNG • Maks. 5 MB '
-                          'Afirmasi: bukti KIP/PKH atau dokumen resmi sesuai ketentuan.\n'
-                          'Mutasi: surat penugasan atau perpindahan tugas orang tua/wali.',
+                      'Format: PDF, JPG, PNG • Maks. 5 MB. \n '
+                          'Afirmasi: bukti kelayakan sesuai ketentuan.\n'
+                          'Mutasi: surat penugasan atau perpindahan tugas orang tua/wali.'
+                          'Dokumen ini dapat menjadi wajib sesuai jalur yang dipilih.',
                       icon: Icons.inventory_2_outlined,
                       requiredDocument: false,
                     ),

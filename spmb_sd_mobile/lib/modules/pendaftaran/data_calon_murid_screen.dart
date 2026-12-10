@@ -25,6 +25,53 @@ class _DataCalonMuridScreenState extends State<DataCalonMuridScreen> {
   DateTime? _tanggalLahir;
   String? _jenisKelamin;
 
+  @override
+  void initState() {
+    super.initState();
+    _muatBiodataTersimpan();
+  }
+
+// Mengisi kembali formulir dari data yang tersimpan di GetX.
+  void _muatBiodataTersimpan() {
+    final data = Get.find<PendaftaranController>().biodata;
+
+    if (data.isEmpty) {
+      return;
+    }
+
+    _nikController.text = data['nik']?.toString() ?? '';
+    _nisnController.text = data['nisn']?.toString() ?? '';
+    _namaController.text = data['nama']?.toString() ?? '';
+    _tempatLahirController.text =
+        data['tempat_lahir']?.toString() ?? '';
+    _alamatController.text = data['alamat']?.toString() ?? '';
+
+    // Mengembalikan pilihan jenis kelamin.
+    final jenisKelamin = data['jenis_kelamin']?.toString();
+
+    if (jenisKelamin == 'Laki-laki' ||
+        jenisKelamin == 'Perempuan') {
+      _jenisKelamin = jenisKelamin;
+    }
+
+    // Mengembalikan tanggal lahir dari format yyyy-MM-dd.
+    final tanggal = data['tanggal_lahir']?.toString();
+
+    if (tanggal != null && tanggal.isNotEmpty) {
+      final hasilTanggal = DateTime.tryParse(tanggal);
+
+      if (hasilTanggal != null) {
+        _tanggalLahir = hasilTanggal;
+
+        _tanggalController.text =
+        '${hasilTanggal.day.toString().padLeft(2, '0')}/'
+            '${hasilTanggal.month.toString().padLeft(2, '0')}/'
+            '${hasilTanggal.year}';
+      }
+    }
+  }
+
+
   static const hijauTua = Color(0xFF3F6959);
   static const hijauMuda = Color(0xFFE8F9F1);
   static const hijauInput = Color(0xFFE4F6EE);

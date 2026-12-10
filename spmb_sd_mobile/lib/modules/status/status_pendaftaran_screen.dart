@@ -8,6 +8,8 @@ import '../pendaftaran/data_calon_murid_screen.dart';
 import '../pendaftaran/konfirmasi_pendaftaran_screen.dart';
 import '../dokumen/upload_dokumen_screen.dart';
 import '../profil/profil_screen.dart';
+import '../pendaftaran/pilih_jalur_screen.dart';
+import '../pendaftaran/pilih_sekolah_screen.dart';
 
 class StatusPendaftaranScreen extends StatefulWidget {
   const StatusPendaftaranScreen({super.key});
@@ -62,6 +64,53 @@ class _StatusPendaftaranScreenState
           'Pengecekan status akan aktif setelah '
           'FastAPI terintegrasi.',
     );
+  }
+
+  Future<void> _lanjutkanDraft() async {
+    // 1. Biodata belum tersedia.
+    if (_pendaftaran.biodata.isEmpty) {
+      await Get.to(() => const DataCalonMuridScreen());
+    } else {
+      // 2. Memeriksa kelengkapan dokumen umum.
+      const dokumenWajib = ['kk', 'akta', 'foto'];
+
+      final dokumenUmumLengkap = dokumenWajib.every(
+            (key) => _pendaftaran.dokumen.containsKey(key),
+      );
+
+      if (!dokumenUmumLengkap) {
+        await Get.to(() => const UploadDokumenScreen());
+      } else {
+        // 3. Memeriksa pilihan jalur.
+        final jalur = _pendaftaran.jalurDipilih;
+
+        if (jalur.isEmpty) {
+          await Get.to(() => const PilihJalurScreen());
+        } else {
+          // 4. Memeriksa dokumen pendukung jalur.
+          final membutuhkanPendukung =
+              jalur == 'Afirmasi' || jalur == 'Mutasi';
+
+          final pendukungLengkap =
+          _pendaftaran.dokumen.containsKey('pendukung');
+
+          if (membutuhkanPendukung && !pendukungLengkap) {
+            await Get.to(() => const UploadDokumenScreen());
+          } else if (_pendaftaran.sekolahDipilih.isEmpty) {
+            // 5. Jalur lengkap, tetapi sekolah belum dipilih.
+            await Get.to(() => const PilihSekolahScreen());
+          } else {
+            // 6. Seluruh data tersedia.
+            await Get.to(() => const KonfirmasiPendaftaranScreen());
+          }
+        }
+      }
+    }
+
+    // Memperbarui tampilan Status ketika kembali.
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   void _lihatDetail() {
@@ -384,9 +433,7 @@ class _StatusPendaftaranScreenState
             width: double.infinity,
             height: 50,
             child: ElevatedButton.icon(
-              onPressed: () {
-                Get.to(() => const UploadDokumenScreen());
-              },
+              onPressed:  _lanjutkanDraft,
               icon: const Icon(Icons.arrow_forward),
               label: const Text('Lanjutkan Pendaftaran'),
               style: ElevatedButton.styleFrom(

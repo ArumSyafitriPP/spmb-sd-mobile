@@ -1,0 +1,28 @@
+services:
+  mariadb:
+    image: mariadb:11.4
+    container_name: spmb_sd_mariadb
+    restart: unless-stopped
+
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: spmb_sd
+      MARIADB_USER: spmb_user
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+
+    ports:
+      - "13307:3306"
+
+    volumes:
+      - spmb_sd_db_data:/var/lib/mysql
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - healthcheck.sh --connect --innodb_initialized
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  spmb_sd_db_data:

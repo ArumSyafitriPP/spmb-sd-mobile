@@ -31,12 +31,22 @@ class _PilihJalurScreenState extends State<PilihJalurScreen> {
   // Menyimpan pilihan jalur ke GetX Controller
   void _pilihJalur(String jalur) {
     setState(() {
+      final jalurSebelumnya = _pendaftaran.jalurDipilih;
+
+      // Jika jalur diganti, dokumen pendukung lama
+      // perlu dipilih kembali agar sesuai jalur baru.
+      if (jalurSebelumnya.isNotEmpty &&
+          jalurSebelumnya != jalur) {
+        _pendaftaran.hapusDokumen('pendukung');
+      }
+
       _pendaftaran.pilihJalur(jalur);
     });
   }
 
+
   void _simpanDanLanjut() {
-    // Validasi pilihan jalur
+    // 1. Pastikan jalur sudah dipilih.
     if (_jalurDipilih.isEmpty) {
       Get.snackbar(
         'Pilih Jalur',
@@ -48,10 +58,37 @@ class _PilihJalurScreenState extends State<PilihJalurScreen> {
       return;
     }
 
-    // Simpan pilihan jalur sementara di GetX Controller
+    // 2. Periksa dokumen pendukung jalur.
+    final membutuhkanDokumenPendukung =
+        _jalurDipilih == 'Afirmasi' ||
+            _jalurDipilih == 'Mutasi';
+
+    final adaDokumenPendukung =
+    _pendaftaran.dokumen.containsKey('pendukung');
+
+    if (membutuhkanDokumenPendukung &&
+        !adaDokumenPendukung) {
+      final keterangan = _jalurDipilih == 'Afirmasi'
+          ? 'Silakan unggah bukti kelayakan afirmasi '
+          'sesuai ketentuan pendaftaran.'
+          : 'Silakan unggah surat penugasan atau '
+          'dokumen pendukung mutasi orang tua/wali.';
+
+      Get.snackbar(
+        'Dokumen Pendukung Diperlukan',
+        keterangan,
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.white,
+        margin: const EdgeInsets.all(16),
+        duration: const Duration(seconds: 5),
+      );
+      return;
+    }
+
+    // 3. Simpan pilihan jalur.
     _pendaftaran.pilihJalur(_jalurDipilih);
 
-    // Berpindah ke halaman Pilih Sekolah
+    // 4. Lanjut ke halaman Pilih Sekolah.
     Get.to(() => const PilihSekolahScreen());
   }
 

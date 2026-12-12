@@ -1,82 +1,62 @@
-## Update Progres — 10 Desember 2026
+## Update Progres — 12 Desember 2026
 
-### A. Penyempurnaan Frontend Flutter
+### Tahap Backend FastAPI dan Database
 
-**Status: Selesai untuk pengujian utama**
+**Status: Database awal berhasil dibuat dan terhubung dengan FastAPI.**
 
-Penyempurnaan yang telah dilakukan:
+Pekerjaan yang telah diselesaikan:
 
-- Pemulihan biodata calon murid ketika pengguna membuka kembali formulir.
-- Validasi dokumen umum: KK, Akta Kelahiran, dan Foto Calon Murid.
-- Validasi dokumen pendukung sesuai jalur Domisili, Afirmasi, dan Mutasi.
-- Penghapusan dokumen pendukung lama ketika pengguna mengganti jalur.
-- Navigasi Draft Pendaftaran berdasarkan tahapan yang belum diselesaikan.
-- Pengujian halaman informasi, sekolah dan kuota, hasil seleksi, profil, serta informasi daftar ulang.
+- Docker Desktop dan MariaDB 11.4 berhasil dijalankan.
+- Database `spmb_sd` berhasil dibuat menggunakan Docker Compose.
+- Koneksi database menggunakan akun aplikasi `spmb_user` berhasil diuji.
+- FastAPI berhasil terhubung ke MariaDB menggunakan SQLAlchemy dan PyMySQL.
+- File `database.py` dan konfigurasi `.env` FastAPI telah disiapkan.
+- Endpoint `GET /api/database-check` berhasil diuji.
+- Library PyJWT, pwdlib (Argon2), dan email-validator berhasil diinstal.
+- Model `User` dibuat pada `models.py`.
+- Alembic berhasil dikonfigurasi untuk migrasi database.
+- Migrasi pertama `0faf1a3b4851_create_users_table.py` berhasil dijalankan.
+- Tabel `users` dan `alembic_version` berhasil diperiksa melalui Navicat.
+- Schema registrasi dibuat pada `schemas.py`.
+- Endpoint `POST /api/auth/register` telah dibuat dan berhasil ditampilkan di Swagger UI.
 
-**Hasil pengujian terbaru:**
-- Validasi jalur pendaftaran: 6/6 skenario berhasil.
-- Navigasi Draft Pendaftaran: 4/4 skenario berhasil.
-- Total: 10/10 skenario pengujian terbaru berhasil.
+### Struktur Database
 
-**Catatan:** Data frontend masih disimpan sementara melalui GetX. Pengujian integrasi API dan penyimpanan permanen belum dilakukan.
+Database: `spmb_sd`
 
-### B. Persiapan Backend FastAPI
+Tabel yang tersedia:
+- `users` — menyimpan informasi akun orang tua/wali.
+- `alembic_version` — menyimpan riwayat versi migrasi Alembic.
 
-**Status: API dasar berhasil dijalankan**
+### Status Pengujian
 
-Lingkungan pengembangan:
-- Python 3.12.6.
-- FastAPI 0.165.2.
-- Uvicorn 0.55.0.
-- Virtual environment `backend_fastapi/venv`.
-- Editor backend: Visual Studio Code.
+- Koneksi FastAPI ke MariaDB: berhasil.
+- Migrasi tabel `users`: berhasil.
+- Pemeriksaan tabel melalui Navicat: berhasil.
+- Endpoint Register muncul di Swagger UI: berhasil.
+- Pengujian Register menggunakan Execute dan penyimpanan data: belum dikonfirmasi.
+- Login JWT: belum diimplementasikan.
 
-File `backend_fastapi/main.py` telah dibuat dengan endpoint:
+### Rencana Pengerjaan Berikutnya
 
-- `GET /` — pemeriksaan respons awal API.
-- `GET /api/health` — pemeriksaan kesehatan layanan.
+1. Menguji endpoint Register menggunakan Swagger UI.
+2. Memastikan data registrasi tersimpan di tabel `users`.
+3. Membuat endpoint Login menggunakan JWT.
+4. Membuat endpoint profil pengguna yang dilindungi JWT.
+5. Menghubungkan autentikasi FastAPI dengan aplikasi Flutter.
+6. Melanjutkan pembuatan Laravel Admin baru.
+7. Mengembangkan layanan Rust dan Go sesuai kebutuhan sistem.
 
-Pengujian melalui browser:
-- Halaman utama FastAPI berhasil menampilkan respons JSON.
-- Swagger UI pada `/docs` berhasil dibuka dan menampilkan endpoint.
+### Catatan Arsitektur
 
-### C. Persiapan Docker dan MariaDB
+SPMB SD Mobile dikembangkan sebagai proyek terpisah dari website Laravel SPMB SD sebelumnya.
 
-**Status: Konfigurasi awal selesai**
-
-- Docker Desktop 29.4.1 terpasang dan Docker Engine berhasil diakses.
-- File `docker-compose.yml` telah dikonfigurasi untuk layanan MariaDB.
-- File `.env` digunakan untuk konfigurasi rahasia.
-- `.gitignore` telah diperiksa untuk mengabaikan file rahasia, virtual environment, dan cache Python.
-- Perintah `docker compose config --quiet` berhasil tanpa error.
-
-**Belum dilakukan:**
-- Menjalankan container MariaDB untuk proyek ini.
-- Membuat tabel database.
-- Menghubungkan FastAPI ke MariaDB.
-- Membuat autentikasi JWT.
-- Menghubungkan Flutter dengan API.
-- Mengintegrasikan website Laravel.
-
-### D. Keputusan Arsitektur yang Ditunda
-
-Pengembangan backend dihentikan sementara untuk mengonfirmasi kebutuhan penggunaan teknologi tambahan:
-
-- Laravel.
-- Rust (perlu konfirmasi kebutuhan dan perannya).
-- Go / Golang (perlu konfirmasi kebutuhan dan perannya).
-
-Belum diputuskan apakah ketiga teknologi tersebut wajib digunakan bersama, merupakan alternatif, atau menangani layanan berbeda.
-
-**Keputusan sementara:** tidak mengubah struktur backend maupun database sampai kebutuhan teknologi dikonfirmasi.
-
-### E. Tahap Selanjutnya
-
-1. Mengonfirmasi ketentuan Laravel, Rust, dan Go dari teman atau dosen.
-2. Menentukan arsitektur integrasi Flutter, FastAPI, Laravel, Rust, Go, dan MariaDB sesuai kebutuhan sebenarnya.
-3. Memeriksa struktur database website Laravel yang akan diintegrasikan.
-4. Menjalankan dan menguji MariaDB setelah arsitektur disepakati.
-5. Mengimplementasikan autentikasi JWT dan API pendaftaran.
-6. Menghubungkan Flutter dengan backend dan melakukan pengujian integrasi.
-
-**Status akhir sesi:** Pengembangan dihentikan sementara pada tahap persiapan backend dan database. Proyek siap dilanjutkan setelah keputusan arsitektur diperoleh.
+Teknologi yang digunakan dan direncanakan:
+- Flutter + GetX untuk aplikasi Android.
+- FastAPI + JWT untuk backend dan autentikasi.
+- MariaDB sebagai database.
+- SQLAlchemy dan Alembic untuk akses serta migrasi database.
+- Navicat untuk pemeriksaan database.
+- Laravel + Filament untuk admin baru (belum dibuat).
+- Rust untuk layanan perhitungan kuota (belum dibuat).
+- Go untuk layanan notifikasi (belum dibuat).

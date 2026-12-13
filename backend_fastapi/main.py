@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from database import test_connection
 from fastapi import HTTPException
 from auth import router as auth_router
+from calon_murid import router as calon_murid_router
 
 app = FastAPI(
     title="SPMB SD Mobile API",
@@ -10,6 +11,7 @@ app = FastAPI(
 )
 # Menghubungkan API Authentication
 app.include_router(auth_router)
+app.include_router(calon_murid_router)
 
 @app.get("/")
 def home():

@@ -21,7 +21,7 @@ if str(BASE_DIR) not in sys.path:
 # ==========================================
 
 from database import DATABASE_URL
-from models import Base, User
+from models import Base, User, RefreshSession
 
 
 # ==========================================

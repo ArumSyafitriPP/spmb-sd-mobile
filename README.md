@@ -36,11 +36,14 @@ Aplikasi ini memungkinkan orang tua atau wali melakukan pendaftaran, mengisi bio
 ```text
 SPMB_SD_Mobile/
 ├── spmb_sd_mobile/     # Flutter Application
-├── backend_fastapi/    # FastAPI Backend
+├── backend/
+│   ├── fastapi/        # FastAPI Backend Mobile
+│   └── laravel/        # Laravel Website Admin
 ├── docker-compose.yml  # Database Configuration
 ├── PROGRESS.md         # Development Progress
 └── README.md
 ```
+
 
 ## Getting Started
 
@@ -64,7 +67,7 @@ docker compose up -d
 Masuk ke direktori backend dan aktifkan virtual environment yang sudah disiapkan.
 
 ```powershell
-cd backend_fastapi
+cd backend/fastapi
 .\venv\Scripts\python.exe -m alembic upgrade head
 .\venv\Scripts\python.exe -m uvicorn main:app --reload
 ```

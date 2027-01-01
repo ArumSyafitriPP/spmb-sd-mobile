@@ -51,7 +51,7 @@ class CalonMuridUpdate(BaseModel):
 class CalonMuridResponse(BaseModel):
     id: int
     user_id: int
-    nama_lengkap: str
+    nama_lengkap: str 
     nisn: str | None
     nik: str | None
     tempat_lahir: str | None

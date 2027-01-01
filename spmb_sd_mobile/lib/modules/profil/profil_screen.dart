@@ -7,6 +7,9 @@ import '../status/status_pendaftaran_screen.dart';
 import 'ubah_password_screen.dart';
 import '../../app/controllers/profil_controller.dart';
 import 'ubah_profil_screen.dart';
+import '../../app/services/auth_service.dart';
+import '../home/home_screen.dart';
+import '../../app/controllers/pendaftaran_controller.dart';
 
 class ProfilScreen extends StatelessWidget {
   const ProfilScreen({super.key});
@@ -69,20 +72,85 @@ class ProfilScreen extends StatelessWidget {
   }
 
   void _konfirmasiKeluar() {
+    bool sedangKeluar = false;
+
     Get.dialog(
-      AlertDialog(
-        title: const Text('Keluar Akun'),
-        content: const Text(
-          'Fitur keluar akun akan diaktifkan setelah '
-              'autentikasi FastAPI terhubung.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Get.back(),
-            child: const Text('Mengerti'),
-          ),
-        ],
+      StatefulBuilder(
+        builder: (context, setDialogState) {
+          return AlertDialog(
+            title: const Text('Keluar Akun'),
+            content: Text(
+              sedangKeluar
+                  ? 'Sedang mengakhiri sesi login...'
+                  : 'Apakah Anda yakin ingin keluar dari akun?',
+            ),
+            actions: [
+              TextButton(
+                onPressed: sedangKeluar
+                    ? null
+                    : () => Get.back(),
+                child: const Text('Batal'),
+              ),
+              TextButton(
+                onPressed: sedangKeluar
+                    ? null
+                    : () async {
+                  setDialogState(() {
+                    sedangKeluar = true;
+                  });
+
+                  final authService = AuthService();
+
+                  try {
+                    await authService.logout();
+                    // Bersihkan data sementara pendaftaran.
+                    if (Get.isRegistered<PendaftaranController>()) {
+                      Get.find<PendaftaranController>().resetPendaftaran();
+                    }
+                    // Hapus controller profil pengguna sebelumnya.
+                    if (Get.isRegistered<ProfilController>()) {
+                      await Get.delete<ProfilController>(force: true);
+                    }
+                    Get.offAll(() => const HomeScreen());
+
+                    Get.snackbar(
+                      'Logout Berhasil',
+                      'Anda telah keluar dari akun.',
+                      snackPosition: SnackPosition.BOTTOM,
+                      backgroundColor: Colors.white,
+                    );
+                  } catch (e) {
+                    if (context.mounted) {
+                      setDialogState(() {
+                        sedangKeluar = false;
+                      });
+                    }
+
+                    Get.snackbar(
+                      'Logout Gagal',
+                      e.toString().replaceFirst(
+                        'Exception: ',
+                        '',
+                      ),
+                      snackPosition: SnackPosition.BOTTOM,
+                      backgroundColor: Colors.white,
+                    );
+                  } finally {
+                    authService.dispose();
+                  }
+                },
+                child: Text(
+                  sedangKeluar ? 'Memproses...' : 'Keluar',
+                  style: const TextStyle(
+                    color: Color(0xFFB52A30),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
+      barrierDismissible: false,
     );
   }
 

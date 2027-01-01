@@ -60,3 +60,62 @@ Teknologi yang digunakan dan direncanakan:
 - Laravel + Filament untuk admin baru (belum dibuat).
 - Rust untuk layanan perhitungan kuota (belum dibuat).
 - Go untuk layanan notifikasi (belum dibuat).
+
+## Update Progres — 1 Januari 2027
+
+### Backend FastAPI dan Autentikasi
+
+**Status: Backend autentikasi dasar berhasil dibuat dan diuji.**
+
+Pekerjaan yang telah diselesaikan:
+- Register pengguna menggunakan MariaDB.
+- Login dengan JWT Access Token.
+- Password hashing menggunakan Argon2.
+- Endpoint profil pengguna yang dilindungi JWT.
+- Refresh Token dengan masa berlaku 7 hari.
+- Access Token dengan masa berlaku 2 jam.
+- Refresh Token Rotation.
+- Logout dengan pencabutan Refresh Token.
+- Pengujian autentikasi melalui Swagger UI.
+
+### Database Calon Murid
+
+**Status: Model dan tabel calon murid berhasil dibuat.**
+
+- Model `CalonMurid` ditambahkan pada `models.py`.
+- Schema biodata dibuat pada `schemas.py`.
+- Migrasi Alembic `1401b12748b0` berhasil dijalankan.
+- Tabel `calon_murids` berhasil diperiksa di Navicat.
+- Data calon murid dihubungkan dengan akun orang tua/wali melalui `user_id`.
+
+Tabel database saat ini:
+- `users`
+- `refresh_sessions`
+- `calon_murids`
+- `alembic_version`
+
+### API Calon Murid
+
+Endpoint yang sudah dibuat:
+- `POST /api/calon-murid`
+- `GET /api/calon-murid`
+- `GET /api/calon-murid/{calon_murid_id}`
+- `PUT /api/calon-murid/{calon_murid_id}`
+
+Seluruh endpoint sudah muncul di Swagger UI.
+
+**Catatan pengujian:** Pengujian penyimpanan biodata belum tercatat berhasil secara pasti. Pengujian sebelumnya mengalami HTTP 401, sedangkan pengujian JWT terbaru melalui `GET /api/auth/me` sudah berhasil dengan HTTP 200.
+
+### Flutter Android
+
+- Antarmuka aplikasi telah dibuat.
+- Perangkat vivo Y20 berhasil terhubung melalui Wireless Debugging.
+- APK debug berhasil dibangun.
+- Instalasi di HP tertunda karena ruang penyimpanan internal tidak mencukupi.
+- Integrasi Flutter dengan FastAPI belum selesai.
+
+### Rencana Tahap Berikutnya
+
+1. Memastikan pengujian akhir API calon murid.
+2. Menyempurnakan penyimpanan draft pendaftaran.
+3. Menambahkan valid

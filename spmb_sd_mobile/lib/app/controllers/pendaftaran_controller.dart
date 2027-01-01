@@ -63,6 +63,7 @@ class PendaftaranController extends GetxController {
   void resetPendaftaran() {
     biodata.clear();
     dokumen.clear();
+    sudahMengirimPendaftaran = false;
     jalurDipilih = 'Domisili';
     sekolahDipilih = 'SD Negeri 1 Bojong';
     update();

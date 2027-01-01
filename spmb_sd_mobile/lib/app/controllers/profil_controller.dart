@@ -1,13 +1,56 @@
 import 'package:get/get.dart';
+import '../services/auth_service.dart';
 
 class ProfilController extends GetxController {
-  // Data contoh selama backend belum terhubung.
-  String nama = 'Siti Rahmawati';
-  String email = 'siti.rahmawati@email.com';
-  String nomorHp = '081234567890';
+  final AuthService _authService = AuthService();
 
-  // Nantinya diisi berdasarkan metode login dari FastAPI.
+  // Data pengguna dari FastAPI.
+  String nama = '';
+  String email = '';
+  String nomorHp = '';
+
   bool loginDenganGoogle = false;
+  bool sedangMemuat = false;
+  String pesanError = '';
+
+  @override
+  void onInit() {
+    super.onInit();
+    ambilProfil();
+  }
+
+  // Mengambil profil akun yang sedang login.
+  Future<void> ambilProfil() async {
+    sedangMemuat = true;
+    pesanError = '';
+
+    nama = '';
+    email = '';
+    nomorHp = '';
+
+    update();
+
+    try {
+      final data = await _authService.getProfile();
+
+      nama = data['nama_lengkap'] as String;
+      email = data['email'] as String;
+
+      // Nomor HP belum tersedia pada backend.
+      nomorHp = '';
+    } catch (e) {
+      pesanError = e.toString().replaceFirst('Exception: ', '');
+
+      Get.snackbar(
+        'Gagal Memuat Profil',
+        pesanError,
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    } finally {
+      sedangMemuat = false;
+      update();
+    }
+  }
 
   // Mengambil inisial untuk avatar profil.
   String get inisial {
@@ -27,6 +70,7 @@ class ProfilController extends GetxController {
   }
 
   // Menyimpan perubahan profil sementara.
+  // Belum terhubung dengan database.
   void ubahProfil({
     required String namaBaru,
     required String nomorHpBaru,
@@ -35,5 +79,11 @@ class ProfilController extends GetxController {
     nomorHp = nomorHpBaru.trim();
 
     update();
+  }
+
+  @override
+  void onClose() {
+    _authService.dispose();
+    super.onClose();
   }
 }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'register_screen.dart';
 import 'forgot_password_screen.dart';
+import '../../app/services/auth_service.dart';
+import '../dashboard/dashboard_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -17,6 +19,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
 
   bool _lihatPassword = false;
+  bool _sedangLogin = false;
 
   static const hijauTua = Color(0xFF3F6959);
   static const hijauMuda = Color(0xFFE7F7EF);
@@ -30,17 +33,57 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   // Validasi login biasa
-  void _masuk() {
-    if (_formKey.currentState!.validate()) {
-      Get.snackbar(
-        'Formulir Valid',
-        'Login akan dihubungkan ke backend FastAPI.',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: hijauMuda,
-        margin: const EdgeInsets.all(16),
-      );
+  
+Future<void> _masuk() async {
+  if (_sedangLogin || !_formKey.currentState!.validate()) {
+    return;
+  }
+  setState(() {
+    _sedangLogin = true;
+  });
+
+  final authService = AuthService();
+
+  try {
+    await authService.login(
+      email: _akunController.text.trim(),
+      password: _passwordController.text,
+    );
+
+    if (!mounted) return;
+
+    Get.snackbar(
+      'Login Berhasil',
+      'Selamat datang di SPMB SD Mobile!',
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: hijauMuda,
+      margin: const EdgeInsets.all(16),
+    );
+    // Navigasi penghubung ke dashboard
+    Get.offAll(() => const DashboardScreen());
+
+    // setelah memeriksa routes yang sudah tersedia.
+  } catch (e) {
+    if (!mounted) return;
+
+    Get.snackbar(
+      'Login Gagal',
+      e.toString().replaceFirst('Exception: ', ''),
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: Colors.white,
+      margin: const EdgeInsets.all(16),
+    );
+  } finally {
+    authService.dispose();
+
+    if (mounted) {
+      setState(() {
+        _sedangLogin = false;
+      });
     }
   }
+}
+
 
   // Google Sign-In sementara
   void _masukGoogle() {
@@ -213,13 +256,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             return 'Email atau nomor HP wajib diisi';
                           }
 
-                          final emailValid = GetUtils.isEmail(akun);
-
-                          final hpValid =
-                          RegExp(r'^08[0-9]{8,11}$').hasMatch(akun);
-
-                          if (!emailValid && !hpValid) {
-                            return 'Email atau nomor HP tidak valid';
+                          if (!GetUtils.isEmail(akun)) {
+                            return 'Masukkan alamat email yang valid';
                           }
 
                           return null;
@@ -292,29 +330,37 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: double.infinity,
                         height: 52,
                         child: ElevatedButton(
-                          onPressed: _masuk,
+                          onPressed: _sedangLogin ? null : _masuk,
                           style: ElevatedButton.styleFrom(
                             backgroundColor: hijauTua,
                             foregroundColor: Colors.white,
                             elevation: 2,
                             shape: const StadiumBorder(),
                           ),
-                          child: const Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                'Masuk',
-                                style: TextStyle(fontSize: 16),
-                              ),
-                              SizedBox(width: 10),
-                              Icon(
-                                Icons.arrow_forward,
-                                size: 20,
-                              ),
-                            ],
-                          ),
+                          child: _sedangLogin
+                              ? const SizedBox(
+                                  width: 22,
+                                  height: 22,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      'Masuk',
+                                      style: TextStyle(fontSize: 16),
+                                    ),
+                                    SizedBox(width: 10),
+                                    Icon(Icons.arrow_forward, size: 20),
+                                  ],
+                                ),
                         ),
                       ),
+
+
 
                       // Pemisah
                       const SizedBox(height: 20),

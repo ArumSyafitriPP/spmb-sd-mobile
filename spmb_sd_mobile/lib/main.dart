@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
-import 'app/controllers/pendaftaran_controller.dart';
 
-import 'modules/dashboard/dashboard_screen.dart';
+import 'app/controllers/pendaftaran_controller.dart';
+import 'modules/home/home_screen.dart';
 
 void main() {
   // Controller digunakan bersama selama aplikasi berjalan
@@ -41,12 +41,8 @@ class SPMBSDApp extends StatelessWidget {
         useMaterial3: true,
       ),
 
-      // Sementara untuk menguji halaman pendaftaran
-      home: const DashboardScreen(),
-
-      // Setelah selesai pengujian,
-      // kembalikan menjadi:
-      // home: const HomeScreen(),
+      // Halaman awal aplikasi
+      home: const HomeScreen(),
     );
   }
 }

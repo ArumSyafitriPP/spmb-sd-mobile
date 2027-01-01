@@ -61,61 +61,201 @@ Teknologi yang digunakan dan direncanakan:
 - Rust untuk layanan perhitungan kuota (belum dibuat).
 - Go untuk layanan notifikasi (belum dibuat).
 
-## Update Progres — 1 Januari 2027
+## Update Progress - 1 Januari 2027
 
-### Backend FastAPI dan Autentikasi
+### Tahap 125 - Restrukturisasi Project (SELESAI)
 
-**Status: Backend autentikasi dasar berhasil dibuat dan diuji.**
+#### Pekerjaan yang telah diselesaikan
 
-Pekerjaan yang telah diselesaikan:
-- Register pengguna menggunakan MariaDB.
-- Login dengan JWT Access Token.
-- Password hashing menggunakan Argon2.
-- Endpoint profil pengguna yang dilindungi JWT.
-- Refresh Token dengan masa berlaku 7 hari.
-- Access Token dengan masa berlaku 2 jam.
-- Refresh Token Rotation.
-- Logout dengan pencabutan Refresh Token.
-- Pengujian autentikasi melalui Swagger UI.
+- [x] Pemeriksaan struktur project dan Git.
+- [x] Pemeriksaan perlindungan file rahasia melalui .gitignore.
+- [x] Pembuatan requirements.txt untuk dependency FastAPI.
+- [x] Pemeriksaan Python 3.12.6.
+- [x] Penyelarasan migration Alembic dengan database MariaDB.
+- [x] Backup migration yang belum digunakan.
+- [x] Commit perubahan integrasi autentikasi mobile.
+- [x] Pemindahan backend_fastapi menjadi backend/fastapi.
+- [x] Pembuatan folder backend/laravel.
+- [x] Backup virtual environment lama.
+- [x] Pembuatan virtual environment baru.
+- [x] Instalasi ulang seluruh dependency FastAPI.
+- [x] Pemeriksaan dependency menggunakan pip check.
+- [x] Pemeriksaan koneksi MariaDB.
+- [x] Penyesuaian struktur dan panduan pada README.md.
+- [x] Pengujian FastAPI pada lokasi baru.
+- [x] Pengujian Swagger API.
+- [x] Pengujian ulang aplikasi Flutter.
+- [x] Commit dan push perubahan struktur ke GitHub.
 
-### Database Calon Murid
+#### Hasil pengujian
 
-**Status: Model dan tabel calon murid berhasil dibuat.**
+| Pengujian | Status |
+|---|---|
+| Docker MariaDB | Berhasil |
+| Python Virtual Environment | Berhasil |
+| Instalasi Dependency | Berhasil |
+| Pip Check | Berhasil |
+| Alembic Current | Berhasil |
+| Import FastAPI | Berhasil |
+| Swagger API | Berhasil |
+| Flutter Analyze | Berhasil |
+| Flutter Run | Berhasil |
+| Login Mobile | Berhasil |
+| Navigasi Dashboard | Berhasil |
+| Profil dari Database | Berhasil |
+| Logout Mobile | Berhasil |
+| Login Kembali | Berhasil |
 
-- Model `CalonMurid` ditambahkan pada `models.py`.
-- Schema biodata dibuat pada `schemas.py`.
-- Migrasi Alembic `1401b12748b0` berhasil dijalankan.
-- Tabel `calon_murids` berhasil diperiksa di Navicat.
-- Data calon murid dihubungkan dengan akun orang tua/wali melalui `user_id`.
+Revisi migration aktif: 1401b12748b0 (head).
 
-Tabel database saat ini:
-- `users`
-- `refresh_sessions`
-- `calon_murids`
-- `alembic_version`
+#### Struktur Project Terbaru
 
-### API Calon Murid
+```text
+SPMB_SD_Mobile/
+├── backend/
+│   ├── fastapi/
+│   └── laravel/
+├── spmb_sd_mobile/
+├── docker-compose.yml
+├── .env
+├── .gitignore
+├── PROGRESS.md
+└── README.md
+```
 
-Endpoint yang sudah dibuat:
-- `POST /api/calon-murid`
-- `GET /api/calon-murid`
-- `GET /api/calon-murid/{calon_murid_id}`
-- `PUT /api/calon-murid/{calon_murid_id}`
+#### Kendala dan Penyelesaian
 
-Seluruh endpoint sudah muncul di Swagger UI.
+1. Folder FastAPI terkunci oleh proses PowerShell.
+   - Proses yang mengunci ditemukan melalui Resource Monitor.
+   - Pemindahan folder berhasil setelah proses berhenti.
 
-**Catatan pengujian:** Pengujian penyimpanan biodata belum tercatat berhasil secara pasti. Pengujian sebelumnya mengalami HTTP 401, sedangkan pengujian JWT terbaru melalui `GET /api/auth/me` sudah berhasil dengan HTTP 200.
+2. Instalasi dependency mengalami error TLS CA Certificate.
+   - Referensi sertifikat PostgreSQL tidak valid.
+   - Variabel sertifikat direset sementara pada sesi CMD.
+   - Instalasi dependency berhasil tanpa menonaktifkan SSL.
 
-### Flutter Android
+#### Status Akhir Tahap 125
 
-- Antarmuka aplikasi telah dibuat.
-- Perangkat vivo Y20 berhasil terhubung melalui Wireless Debugging.
-- APK debug berhasil dibangun.
-- Instalasi di HP tertunda karena ruang penyimpanan internal tidak mencukupi.
-- Integrasi Flutter dengan FastAPI belum selesai.
+- Restrukturisasi project: 100% selesai.
+- Database MariaDB tetap menggunakan database sebelumnya.
+- Data pengguna yang sudah tersimpan tetap dipertahankan.
+- FastAPI dan Flutter berhasil dijalankan kembali.
+- Folder Laravel sudah dibuat, tetapi belum diinstal.
+- Seluruh pengujian di atas dikonfirmasi berhasil oleh pengguna.
 
-### Rencana Tahap Berikutnya
+---
 
-1. Memastikan pengujian akhir API calon murid.
-2. Menyempurnakan penyimpanan draft pendaftaran.
-3. Menambahkan valid
+## Tahap 126 - Pembangunan Website Admin SPMB SD
+
+Status: PERSIAPAN / BELUM IMPLEMENTASI
+
+### Rencana Teknologi
+
+- Laravel: Backend website.
+- Filament: Admin panel.
+- Docker: Lingkungan pengembangan.
+- MariaDB: Database bersama.
+- FastAPI + JWT: Backend aplikasi mobile.
+- Flutter + GetX: Aplikasi mobile orang tua/wali.
+
+### Rancangan UI/UX Website
+
+Referensi desain menggunakan tampilan Filament Admin Panel
+yang sederhana, minimalis, dan profesional.
+
+Usulan desain:
+
+- Warna utama hijau, menyesuaikan aplikasi mobile.
+- Background putih dan abu-abu muda.
+- Sidebar dengan ikon dan pengelompokan menu.
+- Dashboard dengan kartu statistik dan grafik.
+- Tabel dengan pencarian, filter, sorting, dan pagination.
+- Antarmuka menggunakan Bahasa Indonesia.
+- Tampilan responsif.
+- Mengutamakan komponen bawaan Filament.
+
+Desain masih berupa rancangan dan belum diimplementasikan.
+
+### Rancangan Pembagian Hak Akses
+
+1. Super Admin
+   - Mengelola akun petugas.
+   - Mengelola role dan hak akses.
+   - Mengelola pengaturan sistem.
+   - Melihat ringkasan sistem dan audit aktivitas.
+
+2. Admin Dinas Pendidikan
+   - Mengelola data sekolah dalam wilayahnya.
+   - Mengelola periode SPMB.
+   - Mengelola jalur pendaftaran.
+   - Mengelola kuota sekolah.
+   - Monitoring pendaftaran.
+   - Mengelola seleksi dan pengumuman.
+   - Mengelola laporan.
+
+3. Operator Sekolah
+   - Melihat pendaftar di sekolahnya sendiri.
+   - Memverifikasi biodata dan dokumen.
+   - Memantau kuota sekolah.
+   - Melihat hasil seleksi.
+   - Mengelola laporan sekolah.
+
+4. Orang Tua/Wali (Mobile)
+   - Mengelola akun pribadi.
+   - Mengisi biodata calon murid.
+   - Mengunggah dokumen persyaratan.
+   - Memilih jalur dan sekolah.
+   - Mengirim pendaftaran.
+   - Melihat status dan hasil seleksi.
+
+Pembagian menu dan hak akses website perlu difinalisasi
+sebelum implementasi.
+
+### Rencana Pekerjaan Selanjutnya - 2 Januari 2027
+
+- [ ] Finalisasi desain UI/UX website.
+- [ ] Finalisasi menu dan hak akses setiap role.
+- [ ] Pemeriksaan Docker dan Docker image.
+- [ ] Menentukan versi PHP, Laravel, dan Filament.
+- [ ] Membuat konfigurasi Docker untuk Laravel.
+- [ ] Instalasi Laravel pada backend/laravel.
+- [ ] Konfigurasi koneksi Laravel ke MariaDB.
+- [ ] Menentukan pembagian kepemilikan migration.
+- [ ] Memastikan tabel FastAPI tidak tertimpa migration Laravel.
+- [ ] Instalasi Filament Admin Panel.
+- [ ] Pembuatan autentikasi pengguna website.
+- [ ] Implementasi role dan permission.
+- [ ] Pembuatan halaman login dan dashboard.
+- [ ] Pengujian awal website admin.
+
+### Pekerjaan Mobile yang Masih Tertunda
+
+- [ ] Integrasi registrasi akun.
+- [ ] Integrasi OTP sesuai kebutuhan PRD.
+- [ ] Integrasi biodata calon murid.
+- [ ] Penyimpanan dan pemulihan draft dari database.
+- [ ] Integrasi upload dokumen.
+- [ ] Pengujian keamanan dokumen antar pengguna.
+- [ ] Integrasi pemilihan sekolah dan jalur.
+- [ ] Integrasi pengiriman pendaftaran.
+- [ ] Integrasi status dan hasil seleksi.
+- [ ] Integrasi perubahan profil dan password.
+- [ ] Pemulihan sesi login otomatis.
+- [ ] Pengujian integrasi mobile dan website.
+- [ ] Pengujian keamanan sistem.
+- [ ] Persiapan deployment.
+
+### Catatan Penting untuk Melanjutkan Project
+
+- Tidak perlu mengulang restrukturisasi project.
+- Tidak perlu membuat ulang virtual environment FastAPI.
+- Tidak perlu membuat ulang database MariaDB.
+- Jangan menjalankan docker compose down -v.
+- Jangan menghapus volume database.
+- Jangan memasukkan file .env atau venv ke GitHub.
+- Jangan menjalankan migration Laravel sebelum memastikan
+  tidak terjadi konflik dengan tabel FastAPI.
+- Dokumen calon murid hanya dapat diakses pemilik akun
+  dan petugas yang memiliki kewenangan sesuai lingkup tugas.
+- Pertahankan tampilan dan fitur mobile yang sudah berhasil.
+- Lanjutkan pengembangan dari Tahap 126.
